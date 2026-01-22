@@ -1,0 +1,36 @@
+<ion-grid>
+  <ion-row class="fila-aviso">
+    <ion-col>
+      <ion-input [(ngModel)]="aviso.titulo" required="required" type="text" minlength="5" #tituloInput="ngModel"
+        placeholder="Escribe el título aquí">Titulo
+      </ion-input>
+      <ion-text [hidden]="tituloInput.valid || tituloInput.pristine" color="danger">Escriba un titulo de 5 o más
+        letras!</ion-text>
+    </ion-col>
+  </ion-row>
+  <ion-row>
+    <ion-col>
+      <ion-button (click)="tomarFoto()" color="dark">
+        <ion-icon name="camera" slot="start"></ion-icon>
+        FOTOGRAFIA</ion-button>
+    </ion-col>
+
+    <ion-img *ngIf="aviso.fotografia" class="img-aviso" [src]="'data:image/jpeg;base64,' + aviso.fotografia"> </ion-img>
+  </ion-row>
+
+  <ion-row class="fila-aviso">
+    <ion-col>
+      <ion-textarea [(ngModel)]="aviso.descripcion" required="required" type="text" minlength="20"
+        #descripcionInput="ngModel" placeholder="Escribe la descripcion aquí" autoGrow="true">Descripción
+      </ion-textarea>
+
+      <ion-text [hidden]="descripcionInput.valid || descripcionInput.pristine" color="danger">Escriba una descripcion
+        de 20 o más letras!</ion-text>
+    </ion-col>
+
+  </ion-row>
+</ion-grid>
+
+<ion-button slot="fixed"  [disabled]="!tituloInput.valid||!descripcionInput.valid" color="primary"
+  (click)="onCrearAviso();tituloInput.control.markAsPristine();tituloInput.control.markAsUntouched()"
+  aria-label="Botón para agregar aviso"> Guardar Aviso </ion-button>

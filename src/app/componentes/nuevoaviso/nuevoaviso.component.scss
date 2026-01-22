@@ -1,0 +1,8 @@
+.img-aviso {
+ width: 150px; height: auto; margin: 0 auto; // para centrar display: block;
+}
+
+.img-aviso::part(image) {
+  object-fit: cover;
+  border-radius: 4px;
+}

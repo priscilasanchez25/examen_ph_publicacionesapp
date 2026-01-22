@@ -1,0 +1,43 @@
+.foto-aviso {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;  
+}
+
+.img-aviso {
+  width: 56px;
+  height: 56px;
+}
+
+.img-aviso::part(image) {
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.label-aviso {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-aviso {
+  margin-bottom: 10px;   /* separación entre items */
+  border-radius: 8px;    /* opcional, se ve mejor */
+}
+
+ 
+.fila-aviso {
+  align-items: center;  
+  align-content: center;  
+}
+
+.titulo {
+  font-weight: 500;
+}
+
+.fecha {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ion-color-medium);
+}
+ 

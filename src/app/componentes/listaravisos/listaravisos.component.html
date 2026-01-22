@@ -1,0 +1,46 @@
+<ion-list lines="none">
+  <ion-item class="item-aviso" *ngFor="let aviso of avisos">
+    <ion-img slot="start" class="img-aviso" [src]="'data:image/jpeg;base64,' + aviso.fotografia">
+    </ion-img>
+
+    <ion-grid>
+      <ion-row class="fila-aviso">
+        <ion-col size="8" class="titulo">
+          {{ aviso.titulo }}
+        </ion-col>
+        <ion-col size="4" class="fecha">
+          {{ aviso.fecha | date:'yyyy-MM-dd' }}
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-icon name="trash-outline" color="primary" slot="end" (click)="abrirModal(aviso)">
+    </ion-icon>
+  </ion-item>
+</ion-list>
+
+<ion-modal [isOpen]="isModalOpen" (didDismiss)="cerrarModal()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="danger">
+        <ion-title>Confirmar eliminación</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <p>¿Estás seguro de eliminar el aviso <strong>{{ avisoSeleccionado?.titulo }}</strong>?</p>
+
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6">
+            <ion-button expand="block" color="medium" (click)="cerrarModal()">Cancelar</ion-button>
+          </ion-col>
+          <ion-col size="6">
+            <ion-button expand="block" color="danger" (click)="borrarAviso(avisoSeleccionado)">Eliminar</ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+ 
